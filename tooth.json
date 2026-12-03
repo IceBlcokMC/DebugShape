@@ -10,7 +10,8 @@
         "tags": [
             "platform:levilamina",
             "type:mod",
-            "type:library"
+            "type:library",
+            "library"
         ],
         "avatar_url": ""
     },
