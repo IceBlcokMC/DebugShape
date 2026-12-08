@@ -8,7 +8,7 @@ namespace debug_shape {
  * @see
  * https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/debug-utilities/debugbox?view=minecraft-bedrock-experimental
  */
-class [[deprecated]] IDebugBox : public virtual IDebugShape {
+class [[deprecated("Use debug_shape::v2::IBox instead")]] IDebugBox : public virtual IDebugShape {
 public:
     DSNDAPI static std::unique_ptr<IDebugBox> create(Vec3 const& loc);
 

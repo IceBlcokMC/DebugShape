@@ -2,9 +2,9 @@
 #include "DebugShapeImpl.h"
 #include "debug_shape/api/shape/IDebugCircle.h"
 
-namespace debug_shape ::detail {
+namespace debug_shape::detail {
 
-class [[deprecated]] DebugCircleImpl : public IDebugCircle, public DebugShapeImpl {
+class [[deprecated("Use detail::CircleImpl instead")]] DebugCircleImpl : public IDebugCircle, public DebugShapeImpl {
 public:
     using DebugShapeImpl::DebugShapeImpl;
 };

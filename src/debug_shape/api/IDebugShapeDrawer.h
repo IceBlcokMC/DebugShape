@@ -5,7 +5,7 @@
 namespace debug_shape {
 
 
-class [[deprecated]] IDebugShapeDrawer {
+class [[deprecated("Use debug_shape::v2::IShapeService instead")]] IDebugShapeDrawer {
 public:
     DSNDAPI static IDebugShapeDrawer& getInstance();
 

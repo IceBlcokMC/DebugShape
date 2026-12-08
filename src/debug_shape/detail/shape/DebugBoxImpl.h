@@ -3,9 +3,9 @@
 #include "debug_shape/api/shape/IDebugBox.h"
 
 
-namespace debug_shape ::detail {
+namespace debug_shape::detail {
 
-class [[deprecated]] DebugBoxImpl : public IDebugBox, public DebugShapeImpl {
+class [[deprecated("Use detail::BoxImpl instead")]] DebugBoxImpl : public IDebugBox, public DebugShapeImpl {
 public:
     explicit DebugBoxImpl(Vec3 const& loc);
 

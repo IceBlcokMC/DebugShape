@@ -5,7 +5,7 @@
 
 namespace debug_shape::detail {
 
-class [[deprecated]] DebugShapeImpl : public virtual IDebugShape {
+class [[deprecated("Use detail::ShapeImpl instead")]] DebugShapeImpl : public virtual IDebugShape {
 protected:
     PrimitiveShapeDataPayload payload_{};
 

@@ -10,7 +10,7 @@ namespace debug_shape {
  * @see
  * https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/debug-utilities/debugline?view=minecraft-bedrock-experimental
  */
-class [[deprecated]] IDebugLine : public virtual IDebugShape {
+class [[deprecated("Use debug_shape::v2::ILine instead")]] IDebugLine : public virtual IDebugShape {
 public:
     DSNDAPI static std::unique_ptr<IDebugLine> create(Vec3 const& start, Vec3 const& end);
 

@@ -2,9 +2,9 @@
 #include "DebugShapeImpl.h"
 #include "debug_shape/api/shape/IDebugArrow.h"
 
-namespace debug_shape ::detail {
+namespace debug_shape::detail {
 
-class [[deprecated]] DebugArrowImpl : public IDebugArrow, public DebugShapeImpl {
+class [[deprecated("Use detail::ArrowImpl instead")]] DebugArrowImpl : public IDebugArrow, public DebugShapeImpl {
 public:
     explicit DebugArrowImpl(Vec3 const& start, Vec3 const& end);
 

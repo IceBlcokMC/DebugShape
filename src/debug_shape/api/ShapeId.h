@@ -22,7 +22,7 @@ struct ShapeId {
 inline constexpr ShapeId kInvalidShapeId{};
 
 // legacy
-using ShapeID [[deprecated("Use ShapeId instead")]] = ShapeId;
+using ShapeID [[deprecated("Use debug_shape::ShapeId instead")]] = ShapeId;
 
 } // namespace debug_shape
 

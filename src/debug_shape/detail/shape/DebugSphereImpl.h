@@ -3,9 +3,9 @@
 #include "debug_shape/api/shape/IDebugSphere.h"
 
 
-namespace debug_shape ::detail {
+namespace debug_shape::detail {
 
-class [[deprecated]] DebugSphereImpl : public IDebugSphere, public DebugShapeImpl {
+class [[deprecated("Use detail::SphereImpl instead")]] DebugSphereImpl : public IDebugSphere, public DebugShapeImpl {
 public:
     using DebugShapeImpl::DebugShapeImpl;
 

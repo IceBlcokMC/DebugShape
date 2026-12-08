@@ -2,9 +2,9 @@
 #include "DebugShapeImpl.h"
 #include "debug_shape/api/shape/IDebugText.h"
 
-namespace debug_shape ::detail {
+namespace debug_shape::detail {
 
-class [[deprecated]] DebugTextImpl : public IDebugText, public DebugShapeImpl {
+class [[deprecated("Use detail::TextImpl instead")]] DebugTextImpl : public IDebugText, public DebugShapeImpl {
 public:
     explicit DebugTextImpl(Vec3 const& loc, std::string const& text);
 

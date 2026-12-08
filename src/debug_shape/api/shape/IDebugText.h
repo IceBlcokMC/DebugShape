@@ -9,7 +9,7 @@ namespace debug_shape {
  * @see
  * https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/debug-utilities/debugtext?view=minecraft-bedrock-experimental
  */
-class [[deprecated]] IDebugText : public virtual IDebugShape {
+class [[deprecated("Use debug_shape::v2::IText instead")]] IDebugText : public virtual IDebugShape {
 public:
     DSNDAPI static std::unique_ptr<IDebugText> create(Vec3 const& loc, std::string const& text);
 
