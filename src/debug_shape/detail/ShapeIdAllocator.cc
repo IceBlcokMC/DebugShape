@@ -1,4 +1,3 @@
-#pragma once
 #include "debug_shape/api/Macro.h"
 #include "debug_shape/api/ShapeId.h"
 

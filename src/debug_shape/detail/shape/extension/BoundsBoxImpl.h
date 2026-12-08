@@ -1,9 +1,9 @@
 #pragma once
 #include "debug_shape/api/shape/extension/IBoundsBox.h"
 
-namespace debug_shape ::detail ::extension {
+namespace debug_shape::detail::extension {
 
-class BoundsBoxImpl : public debug_shape::extension::IBoundsBox {
+class [[deprecated("Use extension::BoundBoxImpl instead")]] BoundsBoxImpl : public debug_shape::extension::IBoundsBox {
     struct Impl;
     std::unique_ptr<Impl> impl_;
 

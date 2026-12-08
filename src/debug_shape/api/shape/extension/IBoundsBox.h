@@ -7,7 +7,7 @@
 
 namespace debug_shape::extension {
 
-class IBoundsBox : public IDrawer {
+class [[deprecated("Use debug_shape::extension::IBoundBox (api/v2/extension) instead")]] IBoundsBox : public IDrawer {
 public:
     DSNDAPI static std::unique_ptr<IBoundsBox>
     create(AABB const& bounds, mce::Color const& color = mce::Color::WHITE());
