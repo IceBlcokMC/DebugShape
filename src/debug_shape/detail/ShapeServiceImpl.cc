@@ -12,6 +12,7 @@
 #include "debug_shape/detail/v2/PyramidImpl.h"
 #include "debug_shape/detail/v2/SphereImpl.h"
 #include "debug_shape/detail/v2/TextImpl.h"
+#include "debug_shape/detail/v2/extension/BoundBoxImpl.h"
 
 #include <mc/network/packet/PrimitiveShapeDataPayload.h>
 #include <mc/network/packet/PrimitiveShapesPacket.h>
@@ -121,6 +122,10 @@ std::unique_ptr<IEllipsoid> ShapeServiceImpl::newEllipsoid(Vec3 center, Vec3 rad
 
 std::unique_ptr<IPyramid> ShapeServiceImpl::newPyramid(Vec3 center, float width, float height) const {
     return std::make_unique<PyramidImpl>(center, width, height);
+}
+
+std::unique_ptr<::debug_shape::extension::IBoundBox> ShapeServiceImpl::newBoundBox(AABB const& bounds) const {
+    return std::make_unique<extension::BoundBoxImpl>(bounds);
 }
 
 

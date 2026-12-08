@@ -5,10 +5,15 @@
 
 #include <mc/deps/core/math/Vec2.h>
 #include <mc/deps/core/math/Vec3.h>
+#include <mc/world/phys/AABB.h>
 
 #include <memory>
 
 class Player;
+
+namespace debug_shape::extension {
+class IBoundBox;
+}
 
 namespace DS_API_V2_NAMESPACE {
 
@@ -88,6 +93,8 @@ public:
     virtual std::unique_ptr<IEllipsoid> newEllipsoid(Vec3 center, Vec3 radii) const = 0;
 
     virtual std::unique_ptr<IPyramid> newPyramid(Vec3 center, float width, float height) const = 0;
+
+    virtual std::unique_ptr<::debug_shape::extension::IBoundBox> newBoundBox(AABB const& bounds) const = 0;
 };
 
 } // namespace DS_API_V2_NAMESPACE

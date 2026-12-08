@@ -48,6 +48,8 @@ public:
     std::unique_ptr<IEllipsoid> newEllipsoid(Vec3 center, Vec3 radii) const override;
 
     std::unique_ptr<IPyramid> newPyramid(Vec3 center, float width, float height) const override;
+
+    std::unique_ptr<::debug_shape::extension::IBoundBox> newBoundBox(AABB const& bounds) const override;
 };
 
 } // namespace DS_DETAIL_NAMESPACE
