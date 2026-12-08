@@ -69,6 +69,8 @@ target("DebugShape") -- Change this to your mod name.
         add_cxxflags("/wd4250", {force = true}) -- ignore warning C4250
     end
 
+    add_defines("DEBUG_SHAPE_EXPORT")
+
     if is_config("target_type", "server") then
         add_defines("LL_PLAT_S")
     else

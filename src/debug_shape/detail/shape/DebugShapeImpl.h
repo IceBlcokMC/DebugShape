@@ -5,7 +5,7 @@
 
 namespace debug_shape::detail {
 
-class DebugShapeImpl : public virtual IDebugShape {
+class [[deprecated]] DebugShapeImpl : public virtual IDebugShape {
 protected:
     PrimitiveShapeDataPayload payload_{};
 
@@ -20,7 +20,6 @@ private:
     PrimitiveShapeDataPayload const* getPayloadForDrawer() const override { return &payload_; }
 
 public:
-
     ShapeID                      getShapeID() const override;
     ShapeType                    getShapeType() const override;
     std::optional<Vec3>          getLocation() const override;

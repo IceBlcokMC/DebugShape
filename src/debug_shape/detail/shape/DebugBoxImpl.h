@@ -5,7 +5,7 @@
 
 namespace debug_shape ::detail {
 
-class DebugBoxImpl : public IDebugBox, public DebugShapeImpl {
+class [[deprecated]] DebugBoxImpl : public IDebugBox, public DebugShapeImpl {
 public:
     explicit DebugBoxImpl(Vec3 const& loc);
 

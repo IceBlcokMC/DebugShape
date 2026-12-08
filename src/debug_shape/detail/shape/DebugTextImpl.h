@@ -4,7 +4,7 @@
 
 namespace debug_shape ::detail {
 
-class DebugTextImpl : public IDebugText, public DebugShapeImpl {
+class [[deprecated]] DebugTextImpl : public IDebugText, public DebugShapeImpl {
 public:
     explicit DebugTextImpl(Vec3 const& loc, std::string const& text);
 

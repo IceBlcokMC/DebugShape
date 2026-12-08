@@ -8,7 +8,7 @@ namespace debug_shape {
  * @see
  * https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/debug-utilities/debugarrow?view=minecraft-bedrock-experimental
  */
-class IDebugArrow : public virtual IDebugShape {
+class [[deprecated]] IDebugArrow : public virtual IDebugShape {
 public:
     DSNDAPI static std::unique_ptr<IDebugArrow> create(Vec3 const& start, Vec3 const& end);
 

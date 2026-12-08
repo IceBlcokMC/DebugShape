@@ -5,7 +5,7 @@
 namespace debug_shape::detail {
 
 
-class DebugShapeDrawerImpl final : public IDebugShapeDrawer {
+class [[deprecated]] DebugShapeDrawerImpl final : public IDebugShapeDrawer {
     void processShapes(
         std::vector<IDebugShape const*> const& shapes,
         Player*                                player,

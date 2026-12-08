@@ -9,7 +9,7 @@ namespace debug_shape {
  * @see
  * https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/debug-utilities/debugcircle?view=minecraft-bedrock-experimental
  */
-class IDebugCircle : public virtual IDebugShape {
+class [[deprecated]] IDebugCircle : public virtual IDebugShape {
 public:
     DSNDAPI static std::unique_ptr<IDebugCircle> create(Vec3 const& center);
 };

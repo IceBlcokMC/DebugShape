@@ -6,18 +6,12 @@
 
 namespace debug_shape ::detail {
 
-static std::atomic<uint64_t> nextId_{UINT64_MAX};
+extern ShapeId allocateShapeId();
 
 DebugShapeImpl::DebugShapeImpl(ShapeType type, Vec3 const& location) {
-    // The implementation of this library comes from the PLand mod.
-    // In order to avoid conflicts, PLand starts counting IDs from INT_MAX.
-    // This library can only count downwards from UINT64_MAX to avoid conflicts.
-    // TODO: Look for the internal counter of Minecraft.
-    payload_.mNetworkId = nextId_.fetch_sub(1);
-    if (payload_.mNetworkId == 0) {
-        throw std::overflow_error("DebugShape ID overflow");
-    }
+    auto id = allocateShapeId();
 
+    payload_.mNetworkId = id.v;
     payload_.mLocation  = location;
     payload_.mShapeType = static_cast<ScriptModuleMinecraft::ScriptPrimitiveShapeType>(type);
 }
@@ -25,7 +19,7 @@ DebugShapeImpl::~DebugShapeImpl() { DebugShapeImpl::remove(); }
 
 PrimitiveShapeDataPayload const& DebugShapeImpl::getPayload() const { return payload_; }
 
-ShapeID DebugShapeImpl::getShapeID() const { return {payload_.mNetworkId}; }
+ShapeID DebugShapeImpl::getShapeID() const { return ShapeID{payload_.mNetworkId}; }
 
 ShapeType DebugShapeImpl::getShapeType() const { return static_cast<ShapeType>(*payload_.mShapeType.get()); }
 

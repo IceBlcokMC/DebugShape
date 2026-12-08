@@ -23,7 +23,7 @@ class DebugShapeDrawerImpl;
  * @see
  * https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/debug-utilities/debugshape?view=minecraft-bedrock-experimental
  */
-class IDebugShape : public virtual IDrawer {
+class [[deprecated]] IDebugShape : public virtual IDrawer {
 private:
     virtual PrimitiveShapeDataPayload const* getPayloadForDrawer() const { return nullptr; }
 

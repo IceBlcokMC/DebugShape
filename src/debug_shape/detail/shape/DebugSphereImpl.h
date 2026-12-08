@@ -5,7 +5,7 @@
 
 namespace debug_shape ::detail {
 
-class DebugSphereImpl : public IDebugSphere, public DebugShapeImpl {
+class [[deprecated]] DebugSphereImpl : public IDebugSphere, public DebugShapeImpl {
 public:
     using DebugShapeImpl::DebugShapeImpl;
 

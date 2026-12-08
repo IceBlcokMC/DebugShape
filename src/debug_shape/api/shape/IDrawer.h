@@ -7,7 +7,7 @@ class Player;
 namespace debug_shape {
 
 
-class IDrawer {
+class [[deprecated]] IDrawer {
 public:
     virtual ~IDrawer() = default;
 
