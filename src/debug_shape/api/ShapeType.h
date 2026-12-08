@@ -10,10 +10,10 @@ enum class ShapeType : unsigned char {
     Circle        = 3,
     Text          = 4,
     Arrow         = 5,
-    Cylinder      = 6, // TODO: not implemented
-    Pyramid       = 7, // TODO: not implemented
-    Ellipsoid     = 8, // TODO: not implemented
-    Cone          = 9, // TODO: not implemented
+    Cylinder      = 6,
+    Pyramid       = 7,
+    Ellipsoid     = 8,
+    Cone          = 9,
     NumShapeTypes = 10,
 };
 

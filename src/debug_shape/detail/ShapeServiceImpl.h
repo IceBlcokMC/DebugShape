@@ -40,6 +40,14 @@ public:
     std::unique_ptr<ISphere> newSphere(Vec3 center) const override;
 
     std::unique_ptr<IText> newText(Vec3 position, const std::string& text) const override;
+
+    std::unique_ptr<ICone> newCone(Vec3 center, Vec2 radii, float height) const override;
+
+    std::unique_ptr<ICylinder> newCylinder(Vec3 center, Vec2 radii, float height) const override;
+
+    std::unique_ptr<IEllipsoid> newEllipsoid(Vec3 center, Vec3 radii) const override;
+
+    std::unique_ptr<IPyramid> newPyramid(Vec3 center, float width, float height) const override;
 };
 
 } // namespace DS_DETAIL_NAMESPACE

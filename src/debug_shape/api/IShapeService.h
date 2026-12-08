@@ -3,6 +3,7 @@
 
 #include "ll/api/service/Service.h"
 
+#include <mc/deps/core/math/Vec2.h>
 #include <mc/deps/core/math/Vec3.h>
 
 #include <memory>
@@ -15,7 +16,11 @@ class IShape;
 class IArrow;
 class IBox;
 class ICircle;
+class ICone;
+class ICylinder;
+class IEllipsoid;
 class ILine;
+class IPyramid;
 class ISphere;
 class IText;
 
@@ -75,6 +80,14 @@ public:
     virtual std::unique_ptr<ISphere> newSphere(Vec3 center) const = 0;
 
     virtual std::unique_ptr<IText> newText(Vec3 position, std::string const& text) const = 0;
+
+    virtual std::unique_ptr<ICone> newCone(Vec3 center, Vec2 radii, float height) const = 0;
+
+    virtual std::unique_ptr<ICylinder> newCylinder(Vec3 center, Vec2 radii, float height) const = 0;
+
+    virtual std::unique_ptr<IEllipsoid> newEllipsoid(Vec3 center, Vec3 radii) const = 0;
+
+    virtual std::unique_ptr<IPyramid> newPyramid(Vec3 center, float width, float height) const = 0;
 };
 
 } // namespace DS_API_V2_NAMESPACE

@@ -5,7 +5,11 @@
 #include "debug_shape/detail/v2/ArrowImpl.h"
 #include "debug_shape/detail/v2/BoxImpl.h"
 #include "debug_shape/detail/v2/CircleImpl.h"
+#include "debug_shape/detail/v2/ConeImpl.h"
+#include "debug_shape/detail/v2/CylinderImpl.h"
+#include "debug_shape/detail/v2/EllipsoidImpl.h"
 #include "debug_shape/detail/v2/LineImpl.h"
+#include "debug_shape/detail/v2/PyramidImpl.h"
 #include "debug_shape/detail/v2/SphereImpl.h"
 #include "debug_shape/detail/v2/TextImpl.h"
 
@@ -101,6 +105,22 @@ std::unique_ptr<ISphere> ShapeServiceImpl::newSphere(Vec3 center) const { return
 
 std::unique_ptr<IText> ShapeServiceImpl::newText(Vec3 position, const std::string& text) const {
     return std::make_unique<TextImpl>(position, text);
+}
+
+std::unique_ptr<ICone> ShapeServiceImpl::newCone(Vec3 center, Vec2 radii, float height) const {
+    return std::make_unique<ConeImpl>(center, radii, height);
+}
+
+std::unique_ptr<ICylinder> ShapeServiceImpl::newCylinder(Vec3 center, Vec2 radii, float height) const {
+    return std::make_unique<CylinderImpl>(center, radii, height);
+}
+
+std::unique_ptr<IEllipsoid> ShapeServiceImpl::newEllipsoid(Vec3 center, Vec3 radii) const {
+    return std::make_unique<EllipsoidImpl>(center, radii);
+}
+
+std::unique_ptr<IPyramid> ShapeServiceImpl::newPyramid(Vec3 center, float width, float height) const {
+    return std::make_unique<PyramidImpl>(center, width, height);
 }
 
 
