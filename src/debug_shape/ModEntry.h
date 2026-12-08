@@ -1,33 +1,32 @@
 #pragma once
+#include "debug_shape/api/Macro.h"
 
 #include "ll/api/mod/NativeMod.h"
+
+#include <memory>
+
+namespace DS_API_V2_NAMESPACE {
+class IShapeService;
+}
 
 namespace debug_shape {
 
 class ModEntry {
-
 public:
     static ModEntry& getInstance();
 
-    ModEntry() : mSelf(*ll::mod::NativeMod::current()) {}
-
-    [[nodiscard]] ll::mod::NativeMod& getSelf() const { return mSelf; }
-
-    /// @return True if the mod is loaded successfully.
     bool load();
-
-    /// @return True if the mod is enabled successfully.
     bool enable();
-
-    /// @return True if the mod is disabled successfully.
     bool disable();
 
-    // TODO: Implement this method if you need to unload the mod.
-    // /// @return True if the mod is unloaded successfully.
-    // bool unload();
+    [[nodiscard]] ll::mod::NativeMod&            getSelf() const { return mSelf; }
+    [[nodiscard]] std::shared_ptr<IShapeService> getShapeService() const { return mShapeService; }
 
 private:
-    ll::mod::NativeMod& mSelf;
+    ModEntry();
+
+    ll::mod::NativeMod&            mSelf;
+    std::shared_ptr<IShapeService> mShapeService{nullptr};
 };
 
 } // namespace debug_shape
