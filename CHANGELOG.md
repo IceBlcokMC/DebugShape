@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0] - 2026-12-09
+
+### Added
+
+- v2 shape API: `IShapeService` shape factories, `IShape` / `IDrawable` interfaces and the new `ShapeId`
+- v2 `Cone`, `Cylinder`, `Ellipsoid` and `Pyramid` shapes, all creatable through `IShapeService`
+- v2 `extension::IBoundBox` with `IShapeService::newBoundBox`
+- `library` tags to `tooth.json` (thanks @futrime, #4)
+
+### Changed
+
+- README usage migrated to the v2 API, with the full list of supported shapes
+
+### Deprecated
+
+- the legacy shape API and `extension::IBoundsBox` are deprecated in favor of their v2 counterparts;
+  they will be removed in a future release, please migrate as soon as possible
+
+### Removed
+
+- README references to the discontinued LegacyScriptEngine (QuickJS) support, and its screenshot
+
 ## [0.12.0] - 2026-11-05
 
 - adapt levilamina v26.60.x

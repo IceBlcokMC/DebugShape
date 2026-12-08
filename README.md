@@ -4,14 +4,13 @@
 A Bedrock Edition debug shape wrapper for drawing debug shapes in-game.
 
 ![DebugShape](./test.png)
-![DebugShape-with-LegacyScriptEngine-QuickJS](./test-addon.png)
 
 ## Features / 功能
 
-- 支持箭头、立方体、圆形、线段、球体、文本等基本图形
-- Support for arrows, boxes, circles, lines, spheres, text and other basic shapes
-- 支持 LegacyScriptEngine(QuickJS) 脚本引擎调用
-- Supports LegacyScriptEngine (QuickJS) script engine
+- 支持线段、箭头、立方体、圆形、球体、圆锥、圆柱、椭球、棱锥、文本等调试图形
+- 支持基于 AABB 的边界框扩展（BoundBox）
+- Support for lines, arrows, boxes, circles, spheres, cones, cylinders, ellipsoids, pyramids and text
+- Support for an AABB-based bound box extension (BoundBox)
 
 ## Usage / 使用方法
 
@@ -27,13 +26,38 @@ target("YourProject")
 ```
 
 ```cpp
-#include "debug_shape/api/shape/IDebugText.h"
+#include "debug_shape/api/IShapeService.h"
 
 void MyMod::enable() {
-    auto shape = debug_shape::IDebugText::create(Vec3{0,92,0}, "foo");
+    auto service = debug_shape::IShapeService::getInstance();
+
+    auto shape = service->newCone(Vec3{0, 92, 0}, Vec2{1.0f, 0.5f}, 3.0f);
+    shape->setNumSegments(16);
+    shape->setColor(mce::Color::RED());
     shape->draw();
 }
 ```
+
+可用工厂 / Available factories:
+
+```text
+newLine(start, end)                    线段 Line
+newArrow(start, end)                   箭头 Arrow
+newBox(center, bound)                  立方体 Box
+newCircle(center)                      圆形 Circle
+newSphere(center)                      球体 Sphere
+newCone(center, radii, height)         圆锥 Cone
+newCylinder(center, radii, height)     圆柱 Cylinder
+newEllipsoid(center, radii)            椭球 Ellipsoid
+newPyramid(center, width, height)      棱锥 Pyramid
+newText(position, text)                文本 Text
+newBoundBox(bounds)                    边界框 BoundBox (extension)
+```
+
+为避免编译期强依赖 DebugShape.dll，也可通过 LeviLamina 服务管理器获取同一实例：
+`ll::service::ServiceManager::getInstance().getService<debug_shape::IShapeService>()`。
+The same service instance can also be obtained through the LeviLamina service manager to avoid a hard DLL
+dependency: `ll::service::ServiceManager::getInstance().getService<debug_shape::IShapeService>()`.
 
 ## Quick experience / 快速体验
 
