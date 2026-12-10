@@ -29,7 +29,7 @@ class IPyramid;
 class ISphere;
 class IText;
 
-inline constexpr auto kShapeServiceVersion = 2;
+inline constexpr auto kShapeServiceVersion = 3;
 
 /**
  * @brief Shape Service Class

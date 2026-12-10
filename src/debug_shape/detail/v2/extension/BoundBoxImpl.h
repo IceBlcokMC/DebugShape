@@ -15,10 +15,6 @@ public:
 
     void rebuildBound(const AABB& aabb) override;
 
-    std::optional<Vec3> getRotation() const override;
-
-    void setRotation(std::optional<Vec3> rotation) override;
-
     std::optional<mce::Color> getColor() const override;
 
     void setColor(std::optional<mce::Color> color) override;

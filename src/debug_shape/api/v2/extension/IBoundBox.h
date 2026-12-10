@@ -11,18 +11,6 @@ class IBoundBox : public IDrawable {
 public:
     virtual void rebuildBound(AABB const& aabb) = 0;
 
-    /**
-     * @brief Returns the rotation, or nullopt if unset.
-     * The rotation of the shape in degrees (Euler angles - [Pitch, Yaw, Roll]).
-     */
-    virtual std::optional<Vec3> getRotation() const = 0;
-
-    /**
-     * @brief Sets the rotation. nullopt clears it.
-     * The rotation of the shape in degrees (Euler angles - [Pitch, Yaw, Roll]).
-     */
-    virtual void setRotation(std::optional<Vec3> rotation) = 0;
-
     /** @brief Returns the color, or nullopt if unset. */
     virtual std::optional<mce::Color> getColor() const = 0;
 

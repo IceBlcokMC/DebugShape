@@ -71,14 +71,6 @@ BoundBoxImpl::~BoundBoxImpl() { hide(); }
 
 void BoundBoxImpl::rebuildBound(const AABB& aabb) { impl->rebuild(aabb); }
 
-std::optional<Vec3> BoundBoxImpl::getRotation() const { return impl->lines_.front()->getRotation(); }
-
-void BoundBoxImpl::setRotation(std::optional<Vec3> rotation) {
-    for (auto& line : impl->lines_) {
-        line->setRotation(rotation);
-    }
-}
-
 std::optional<mce::Color> BoundBoxImpl::getColor() const { return impl->lines_.front()->getColor(); }
 
 void BoundBoxImpl::setColor(std::optional<mce::Color> color) {
