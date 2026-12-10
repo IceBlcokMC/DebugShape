@@ -40,6 +40,24 @@ public:
      * Has no effect if the player never saw the shape or it has expired.
      */
     virtual void hideFrom(Player& player) = 0;
+
+    template <typename T>
+        requires std::derived_from<std::remove_cv_t<T>, IDrawable>
+    [[nodiscard]] bool isA() const noexcept {
+        return dynamic_cast<const T*>(this) != nullptr;
+    }
+
+    template <typename T>
+        requires std::derived_from<std::remove_cv_t<T>, IDrawable>
+    [[nodiscard]] T* as() noexcept {
+        return dynamic_cast<T*>(this);
+    }
+
+    template <typename T>
+        requires std::derived_from<std::remove_cv_t<T>, IDrawable>
+    [[nodiscard]] const T* as() const noexcept {
+        return dynamic_cast<const T*>(this);
+    }
 };
 
 } // namespace DS_API_V2_NAMESPACE
