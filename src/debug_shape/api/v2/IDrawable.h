@@ -1,6 +1,9 @@
 #pragma once
 #include "debug_shape/api/Macro.h"
 
+#include <concepts>
+#include <type_traits>
+
 class Player;
 
 namespace DS_API_V2_NAMESPACE {
